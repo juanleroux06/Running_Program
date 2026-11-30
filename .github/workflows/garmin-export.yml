@@ -1,0 +1,61 @@
+name: Garmin export (read-only)
+
+# Reads Garmin history for fitness analysis. Never writes to Garmin.
+# This repository is public, so the export is encrypted before it is committed:
+# a random AES key encrypts the archive, and that key is encrypted with
+# tools/export_pub.pem. Only the holder of the matching private key can read it.
+
+on:
+  push:
+    paths: ["requests/export.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install garminconnect==0.3.20
+
+      - name: Prepare Garmin tokens
+        env:
+          GARMIN_TOKENS_SECRET: ${{ secrets.GARMIN_TOKENS }}
+        run: |
+          umask 077
+          mkdir -p ~/.garminconnect
+          printf '%s' "$GARMIN_TOKENS_SECRET" > ~/.garminconnect/garmin_tokens.json
+
+      - name: Export
+        env:
+          GARMIN_TOKENS: ~/.garminconnect
+        run: |
+          START=$(python -c "import json;print(json.load(open('requests/export.json'))['start'])")
+          END=$(python -c "import json;print(json.load(open('requests/export.json'))['end'])")
+          python tools/export_garmin.py "$RUNNER_TEMP/export" "$START" "$END" 2>&1 | tail -20
+
+      - name: Remove token file
+        if: always()
+        run: rm -rf ~/.garminconnect
+
+      - name: Encrypt and commit
+        run: |
+          set -e
+          mkdir -p exports
+          tar -czf "$RUNNER_TEMP/export.tgz" -C "$RUNNER_TEMP" export
+          openssl rand -hex 32 > "$RUNNER_TEMP/k"
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in "$RUNNER_TEMP/export.tgz" \
+            -out exports/garmin-export.tgz.enc -pass file:"$RUNNER_TEMP/k"
+          openssl pkeyutl -encrypt -pubin -inkey tools/export_pub.pem \
+            -pkeyopt rsa_padding_mode:oaep -in "$RUNNER_TEMP/k" -out exports/garmin-export.key.enc
+          rm -f "$RUNNER_TEMP/k" "$RUNNER_TEMP/export.tgz"
+          rm -rf "$RUNNER_TEMP/export"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add exports/
+          git commit -m "Encrypted Garmin export (run ${{ github.run_id }})"
+          git push
