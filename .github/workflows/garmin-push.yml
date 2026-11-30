@@ -79,7 +79,18 @@ jobs:
           ARGS="--out reports"
           [ -n "${{ steps.req.outputs.week }}" ] && ARGS="$ARGS --week ${{ steps.req.outputs.week }}"
           [ "${{ steps.req.outputs.dry_run }}" = "true" ] && ARGS="$ARGS --dry-run"
-          runplan run-weekly $ARGS | tee -a "$GITHUB_STEP_SUMMARY"
+          set +e
+          runplan run-weekly $ARGS > run.log 2>&1
+          code=$?
+          set -e
+          cat run.log
+          cat run.log >> "$GITHUB_STEP_SUMMARY"
+          if [ $code -ne 0 ]; then
+            # Surface the error where it can be read from the check run (no secrets are printed).
+            msg=$(tail -n 15 run.log | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+            echo "::error title=runplan failed (exit $code)::$msg"
+            exit $code
+          fi
 
       - name: Remove token file
         if: always()
