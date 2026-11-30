@@ -1,0 +1,96 @@
+name: Garmin push
+
+# Runs the weekly generator on GitHub (which can reach Garmin) and pushes the week's
+# workouts to Garmin Connect.
+#
+# Triggers:
+#   * a commit that changes requests/push.json (how Claude triggers it from the project)
+#   * the "Run workflow" button on the Actions tab
+# No schedule yet: the Sunday-midnight cron is added only after the user approves it.
+#
+# Needs one repository secret: GARMIN_TOKENS (the token JSON from `runplan garmin-login`).
+# Tokens are written to the runner only for the run and deleted afterwards; nothing about
+# them is committed. If Garmin expires them, the run fails and you re-run garmin-login.
+
+on:
+  push:
+    paths: ["requests/push.json"]
+  workflow_dispatch:
+    inputs:
+      week:
+        description: "Monday to plan (YYYY-MM-DD). Empty = this Monday if today is Monday, else next."
+        required: false
+        default: ""
+      dry_run:
+        description: "Plan only: do not push to Garmin"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: garmin-push
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -e .
+
+      - name: Read request
+        id: req
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "week=${{ inputs.week }}" >> "$GITHUB_OUTPUT"
+            echo "dry_run=${{ inputs.dry_run }}" >> "$GITHUB_OUTPUT"
+          else
+            python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          r = json.load(open("requests/push.json"))
+          print(f"week={r.get('week') or ''}")
+          print(f"dry_run={str(bool(r.get('dry_run', False))).lower()}")
+          EOF
+          fi
+
+      - name: Prepare Garmin tokens
+        env:
+          GARMIN_TOKENS_SECRET: ${{ secrets.GARMIN_TOKENS }}
+        run: |
+          if [ -z "$GARMIN_TOKENS_SECRET" ]; then
+            echo "::error::Repository secret GARMIN_TOKENS is not set. Run 'runplan garmin-login' and add it."
+            exit 1
+          fi
+          umask 077
+          mkdir -p ~/.garminconnect
+          printf '%s' "$GARMIN_TOKENS_SECRET" > ~/.garminconnect/garmin_tokens.json
+
+      - name: Plan and push
+        env:
+          GARMIN_TOKENS: ~/.garminconnect
+        run: |
+          ARGS="--out reports"
+          [ -n "${{ steps.req.outputs.week }}" ] && ARGS="$ARGS --week ${{ steps.req.outputs.week }}"
+          [ "${{ steps.req.outputs.dry_run }}" = "true" ] && ARGS="$ARGS --dry-run"
+          runplan run-weekly $ARGS | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove token file
+        if: always()
+        run: rm -rf ~/.garminconnect
+
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f state/ reports/ 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Garmin push results (run ${{ github.run_id }})"
+          git push
