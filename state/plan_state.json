@@ -1,0 +1,37 @@
+{
+  "template": "eighty_twenty",
+  "plan_start": "2026-11-30",
+  "history": [
+    {
+      "week_start": "2026-11-30",
+      "targets": {
+        "week_start": "2026-11-30",
+        "week_index": 1,
+        "phase": "foundation",
+        "week_type": "hold",
+        "volume_km": 15.7,
+        "long_run_km": 5.5,
+        "quality_sessions": [
+          "fartlek",
+          "strides"
+        ],
+        "long_run_session": "long",
+        "readiness_override": true,
+        "reasons": [
+          "reference volume 15.7 km from recent Garmin volume",
+          "first week: hold at current volume",
+          "readiness low (resting HR 5+ bpm above baseline on 5 days): first quality session made easy"
+        ]
+      },
+      "planned_km": 16.2,
+      "actual_km": null,
+      "pushed": true,
+      "garmin_workout_ids": [
+        "1779473441",
+        "1779473456",
+        "1779473479",
+        "1779473494"
+      ]
+    }
+  ]
+}
