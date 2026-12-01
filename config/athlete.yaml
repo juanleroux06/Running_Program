@@ -17,9 +17,11 @@ recent_result:
   date: null
 
 # 3. Current training.
-current_weekly_km: 30.0          # typical recent week
+current_weekly_km: 32.0          # typical recent week
 longest_recent_run_km: 12.0
 peak_weekly_km: 60.0             # never plan above this
+baseline_weekly_km: 32.0         # plan from at least this much per week (Garmin history showed ~16 km)
+min_long_run_km: 12.0            # long run never shorter than this
 
 # 4. Which days you can run, and the long-run day.
 run_days: [tue, thu, sat, sun]

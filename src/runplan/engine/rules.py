@@ -85,6 +85,9 @@ def plan_week(inp: EngineInputs) -> WeekTargets:
 
     prev = _previous(state, ws)
     ref, ref_src = _reference_volume(inp, prev)
+    if cfg.baseline_weekly_km and cfg.baseline_weekly_km > ref:
+        ref = cfg.baseline_weekly_km
+        ref_src = "baseline_weekly_km in config"
     ref = max(MIN_WEEKLY_KM, min(ref, cfg.peak_weekly_km))
     reasons.append(f"reference volume {ref:.1f} km from {ref_src}")
     cap = ref * (1 + cfg.max_weekly_increase)
@@ -196,6 +199,11 @@ def plan_week(inp: EngineInputs) -> WeekTargets:
         if prev_long > 0:
             long_km = min(long_km, prev_long + 2.0)
         long_km = max(long_km, min(5.0, 0.4 * volume))
+        if cfg.min_long_run_km and week_type != "taper":
+            floor = min(cfg.min_long_run_km, 0.45 * volume, time_cap_km)
+            if floor > long_km:
+                long_km = floor
+                reasons.append(f"long run raised to {floor:.1f} km (min_long_run_km in config)")
         long_session = phase.long if week_type in ("build", "hold") else "long"
 
     readiness_override = bool(inp.readiness and inp.readiness.compromised)

@@ -55,6 +55,9 @@ class AthleteConfig(BaseModel):
     current_weekly_km: float = Field(30.0, ge=0)
     longest_recent_run_km: float = Field(12.0, ge=0)
     peak_weekly_km: float = Field(60.0, gt=0)
+    # Overrides when your Garmin history understates what you can do (e.g. you can run more at easy pace).
+    baseline_weekly_km: float | None = Field(None, gt=0)  # plan from at least this weekly volume
+    min_long_run_km: float | None = Field(None, gt=0)  # long run is never shorter than this
     run_days: list[Weekday] = ["tue", "thu", "sat", "sun"]
     long_run_day: Weekday = "sun"
     hr_max: int | None = Field(None, gt=100, lt=230)

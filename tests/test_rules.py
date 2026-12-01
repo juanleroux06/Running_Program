@@ -131,3 +131,21 @@ def test_race_mode_phases_taper_and_race(cfg):
     assert phases[-2][1] == "taper" and phases[-3][1] == "taper"
     final = plan_week(inputs(cfg, st, week_start=MON + timedelta(days=7 * 12)))
     assert final.long_run_session == "race" and final.long_run_km == pytest.approx(cfg.goal.race_distance_km, abs=0.1)
+
+
+def test_baseline_overrides_low_garmin_volume(cfg):
+    cfg.baseline_weekly_km = 32
+    t = plan_week(inputs(cfg, load=load(km=15.7)))
+    assert t.volume_km == 32 and t.week_type == "hold"
+    st = state_with(record(MON - timedelta(days=7), 32))
+    t2 = plan_week(inputs(cfg, st, last_compliance=Compliance(MON, 32, 32, 1)))
+    assert t2.volume_km == pytest.approx(35.2)
+
+
+def test_min_long_run(cfg):
+    cfg.min_long_run_km = 12
+    t = plan_week(inputs(cfg, load=load(km=32)))
+    assert t.long_run_km >= 12
+    cfg.current_weekly_km = 15
+    t = plan_week(inputs(cfg))
+    assert t.long_run_km <= 0.45 * t.volume_km + 0.05
