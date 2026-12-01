@@ -1,0 +1,431 @@
+{
+  "targets": {
+    "week_start": "2026-11-30",
+    "week_index": 1,
+    "phase": "foundation",
+    "week_type": "hold",
+    "volume_km": 32.0,
+    "long_run_km": 12.0,
+    "quality_sessions": [
+      "fartlek",
+      "strides"
+    ],
+    "long_run_session": "long",
+    "readiness_override": true,
+    "reasons": [
+      "reference volume 32.0 km from baseline_weekly_km in config",
+      "first week: hold at current volume",
+      "long run raised to 12.0 km (min_long_run_km in config)",
+      "readiness low (resting HR 5+ bpm above baseline on 5 days): first quality session made easy"
+    ]
+  },
+  "planned_km": 32.5,
+  "hard_share": 0.009,
+  "vdot": 38.0,
+  "load": {
+    "as_of": "2026-11-30",
+    "last7_km": 15.02,
+    "last28_km": 62.91,
+    "chronic_weekly_km": 15.73,
+    "acute_load": 160.4,
+    "chronic_load": 166.1,
+    "acwr": 0.97,
+    "monotony": 0.86,
+    "longest_run_km_28d": 10.0069697265625,
+    "runs_last7": 3
+  },
+  "workouts": [
+    {
+      "day": "2026-11-30",
+      "session": "rest",
+      "title": "Rest",
+      "description": "Rest or cross-train.",
+      "hard": false,
+      "steps": []
+    },
+    {
+      "day": "2026-12-01",
+      "session": "strides",
+      "title": "Easy 7 km + strides",
+      "description": "Easy run finishing with 6 relaxed 20-second strides.",
+      "hard": false,
+      "steps": [
+        {
+          "kind": "run",
+          "distance_m": 5867.0,
+          "time_s": null,
+          "lap_button": false,
+          "target": {
+            "intensity": "E",
+            "pace_fast_s_per_km": 374.0,
+            "pace_slow_s_per_km": 410.0,
+            "hr_low": null,
+            "hr_high": null,
+            "hr_zone": 2
+          },
+          "note": ""
+        },
+        {
+          "count": 6,
+          "steps": [
+            {
+              "kind": "interval",
+              "distance_m": null,
+              "time_s": 20.0,
+              "lap_button": false,
+              "target": {
+                "intensity": "R",
+                "pace_fast_s_per_km": 270.0,
+                "pace_slow_s_per_km": 278.0,
+                "hr_low": null,
+                "hr_high": null,
+                "hr_zone": 5
+              },
+              "note": "stride: fast, relaxed"
+            },
+            {
+              "kind": "recovery",
+              "distance_m": null,
+              "time_s": 60.0,
+              "lap_button": false,
+              "target": null,
+              "note": "easy jog"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": "2026-12-02",
+      "session": "rest",
+      "title": "Rest",
+      "description": "Rest or cross-train.",
+      "hard": false,
+      "steps": []
+    },
+    {
+      "day": "2026-12-03",
+      "session": "easy",
+      "title": "Easy 7 km",
+      "description": "Conversational effort.",
+      "hard": false,
+      "steps": [
+        {
+          "kind": "run",
+          "distance_m": 6667.0,
+          "time_s": null,
+          "lap_button": false,
+          "target": {
+            "intensity": "E",
+            "pace_fast_s_per_km": 374.0,
+            "pace_slow_s_per_km": 410.0,
+            "hr_low": null,
+            "hr_high": null,
+            "hr_zone": 2
+          },
+          "note": ""
+        }
+      ]
+    },
+    {
+      "day": "2026-12-04",
+      "session": "rest",
+      "title": "Rest",
+      "description": "Rest or cross-train.",
+      "hard": false,
+      "steps": []
+    },
+    {
+      "day": "2026-12-05",
+      "session": "easy",
+      "title": "Easy 7 km",
+      "description": "Conversational effort.",
+      "hard": false,
+      "steps": [
+        {
+          "kind": "run",
+          "distance_m": 6667.0,
+          "time_s": null,
+          "lap_button": false,
+          "target": {
+            "intensity": "E",
+            "pace_fast_s_per_km": 374.0,
+            "pace_slow_s_per_km": 410.0,
+            "hr_low": null,
+            "hr_high": null,
+            "hr_zone": 2
+          },
+          "note": ""
+        }
+      ]
+    },
+    {
+      "day": "2026-12-06",
+      "session": "long",
+      "title": "Long run 12 km",
+      "description": "Steady and easy.",
+      "hard": true,
+      "steps": [
+        {
+          "kind": "run",
+          "distance_m": 12000.0,
+          "time_s": null,
+          "lap_button": false,
+          "target": {
+            "intensity": "E",
+            "pace_fast_s_per_km": 374.0,
+            "pace_slow_s_per_km": 410.0,
+            "hr_low": null,
+            "hr_high": null,
+            "hr_zone": 2
+          },
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "garmin_payloads": [
+    {
+      "workoutName": "RP | 2026-12-01 | Easy 7 km + strides",
+      "description": "Easy run finishing with 6 relaxed 20-second strides.",
+      "sportType": {
+        "sportTypeId": 1,
+        "sportTypeKey": "running",
+        "displayOrder": 1
+      },
+      "workoutSegments": [
+        {
+          "segmentOrder": 1,
+          "sportType": {
+            "sportTypeId": 1,
+            "sportTypeKey": "running",
+            "displayOrder": 1
+          },
+          "workoutSteps": [
+            {
+              "type": "ExecutableStepDTO",
+              "stepOrder": 1,
+              "stepType": {
+                "stepTypeId": 3,
+                "stepTypeKey": "interval",
+                "displayOrder": 3
+              },
+              "targetType": {
+                "workoutTargetTypeId": 6,
+                "workoutTargetTypeKey": "pace.zone",
+                "displayOrder": 6
+              },
+              "endCondition": {
+                "conditionTypeId": 3,
+                "conditionTypeKey": "distance",
+                "displayOrder": 3,
+                "displayable": true
+              },
+              "endConditionValue": 5867.0,
+              "targetValueOne": 2.439,
+              "targetValueTwo": 2.6738
+            },
+            {
+              "type": "RepeatGroupDTO",
+              "stepOrder": 2,
+              "stepType": {
+                "stepTypeId": 6,
+                "stepTypeKey": "repeat",
+                "displayOrder": 6
+              },
+              "numberOfIterations": 6,
+              "endCondition": {
+                "conditionTypeId": 7,
+                "conditionTypeKey": "iterations",
+                "displayOrder": 7,
+                "displayable": false
+              },
+              "endConditionValue": 6.0,
+              "smartRepeat": false,
+              "workoutSteps": [
+                {
+                  "type": "ExecutableStepDTO",
+                  "stepOrder": 3,
+                  "stepType": {
+                    "stepTypeId": 3,
+                    "stepTypeKey": "interval",
+                    "displayOrder": 3
+                  },
+                  "targetType": {
+                    "workoutTargetTypeId": 6,
+                    "workoutTargetTypeKey": "pace.zone",
+                    "displayOrder": 6
+                  },
+                  "endCondition": {
+                    "conditionTypeId": 2,
+                    "conditionTypeKey": "time",
+                    "displayOrder": 2,
+                    "displayable": true
+                  },
+                  "endConditionValue": 20.0,
+                  "targetValueOne": 3.5971,
+                  "targetValueTwo": 3.7037,
+                  "description": "stride: fast, relaxed"
+                },
+                {
+                  "type": "ExecutableStepDTO",
+                  "stepOrder": 4,
+                  "stepType": {
+                    "stepTypeId": 4,
+                    "stepTypeKey": "recovery",
+                    "displayOrder": 4
+                  },
+                  "targetType": {
+                    "workoutTargetTypeId": 1,
+                    "workoutTargetTypeKey": "no.target",
+                    "displayOrder": 1
+                  },
+                  "endCondition": {
+                    "conditionTypeId": 2,
+                    "conditionTypeKey": "time",
+                    "displayOrder": 2,
+                    "displayable": true
+                  },
+                  "endConditionValue": 60.0,
+                  "description": "easy jog"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "workoutName": "RP | 2026-12-03 | Easy 7 km",
+      "description": "Conversational effort.",
+      "sportType": {
+        "sportTypeId": 1,
+        "sportTypeKey": "running",
+        "displayOrder": 1
+      },
+      "workoutSegments": [
+        {
+          "segmentOrder": 1,
+          "sportType": {
+            "sportTypeId": 1,
+            "sportTypeKey": "running",
+            "displayOrder": 1
+          },
+          "workoutSteps": [
+            {
+              "type": "ExecutableStepDTO",
+              "stepOrder": 1,
+              "stepType": {
+                "stepTypeId": 3,
+                "stepTypeKey": "interval",
+                "displayOrder": 3
+              },
+              "targetType": {
+                "workoutTargetTypeId": 6,
+                "workoutTargetTypeKey": "pace.zone",
+                "displayOrder": 6
+              },
+              "endCondition": {
+                "conditionTypeId": 3,
+                "conditionTypeKey": "distance",
+                "displayOrder": 3,
+                "displayable": true
+              },
+              "endConditionValue": 6667.0,
+              "targetValueOne": 2.439,
+              "targetValueTwo": 2.6738
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "workoutName": "RP | 2026-12-05 | Easy 7 km",
+      "description": "Conversational effort.",
+      "sportType": {
+        "sportTypeId": 1,
+        "sportTypeKey": "running",
+        "displayOrder": 1
+      },
+      "workoutSegments": [
+        {
+          "segmentOrder": 1,
+          "sportType": {
+            "sportTypeId": 1,
+            "sportTypeKey": "running",
+            "displayOrder": 1
+          },
+          "workoutSteps": [
+            {
+              "type": "ExecutableStepDTO",
+              "stepOrder": 1,
+              "stepType": {
+                "stepTypeId": 3,
+                "stepTypeKey": "interval",
+                "displayOrder": 3
+              },
+              "targetType": {
+                "workoutTargetTypeId": 6,
+                "workoutTargetTypeKey": "pace.zone",
+                "displayOrder": 6
+              },
+              "endCondition": {
+                "conditionTypeId": 3,
+                "conditionTypeKey": "distance",
+                "displayOrder": 3,
+                "displayable": true
+              },
+              "endConditionValue": 6667.0,
+              "targetValueOne": 2.439,
+              "targetValueTwo": 2.6738
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "workoutName": "RP | 2026-12-06 | Long run 12 km",
+      "description": "Steady and easy.",
+      "sportType": {
+        "sportTypeId": 1,
+        "sportTypeKey": "running",
+        "displayOrder": 1
+      },
+      "workoutSegments": [
+        {
+          "segmentOrder": 1,
+          "sportType": {
+            "sportTypeId": 1,
+            "sportTypeKey": "running",
+            "displayOrder": 1
+          },
+          "workoutSteps": [
+            {
+              "type": "ExecutableStepDTO",
+              "stepOrder": 1,
+              "stepType": {
+                "stepTypeId": 3,
+                "stepTypeKey": "interval",
+                "displayOrder": 3
+              },
+              "targetType": {
+                "workoutTargetTypeId": 6,
+                "workoutTargetTypeKey": "pace.zone",
+                "displayOrder": 6
+              },
+              "endCondition": {
+                "conditionTypeId": 3,
+                "conditionTypeKey": "distance",
+                "displayOrder": 3,
+                "displayable": true
+              },
+              "endConditionValue": 12000.0,
+              "targetValueOne": 2.439,
+              "targetValueTwo": 2.6738
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
