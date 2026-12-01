@@ -4,8 +4,8 @@
     "week_index": 1,
     "phase": "foundation",
     "week_type": "hold",
-    "volume_km": 15.7,
-    "long_run_km": 5.5,
+    "volume_km": 32.0,
+    "long_run_km": 12.0,
     "quality_sessions": [
       "fartlek",
       "strides"
@@ -13,13 +13,14 @@
     "long_run_session": "long",
     "readiness_override": true,
     "reasons": [
-      "reference volume 15.7 km from recent Garmin volume",
+      "reference volume 32.0 km from baseline_weekly_km in config",
       "first week: hold at current volume",
+      "long run raised to 12.0 km (min_long_run_km in config)",
       "readiness low (resting HR 5+ bpm above baseline on 5 days): first quality session made easy"
     ]
   },
-  "planned_km": 16.2,
-  "hard_share": 0.019,
+  "planned_km": 32.5,
+  "hard_share": 0.009,
   "vdot": 38.0,
   "load": {
     "as_of": "2026-11-30",
@@ -45,13 +46,13 @@
     {
       "day": "2026-12-01",
       "session": "strides",
-      "title": "Easy 3 km + strides",
+      "title": "Easy 7 km + strides",
       "description": "Easy run finishing with 6 relaxed 20-second strides.",
       "hard": false,
       "steps": [
         {
           "kind": "run",
-          "distance_m": 2600.0,
+          "distance_m": 5867.0,
           "time_s": null,
           "lap_button": false,
           "target": {
@@ -105,13 +106,13 @@
     {
       "day": "2026-12-03",
       "session": "easy",
-      "title": "Easy 3 km",
+      "title": "Easy 7 km",
       "description": "Conversational effort.",
       "hard": false,
       "steps": [
         {
           "kind": "run",
-          "distance_m": 3400.0,
+          "distance_m": 6667.0,
           "time_s": null,
           "lap_button": false,
           "target": {
@@ -137,13 +138,13 @@
     {
       "day": "2026-12-05",
       "session": "easy",
-      "title": "Easy 3 km",
+      "title": "Easy 7 km",
       "description": "Conversational effort.",
       "hard": false,
       "steps": [
         {
           "kind": "run",
-          "distance_m": 3400.0,
+          "distance_m": 6667.0,
           "time_s": null,
           "lap_button": false,
           "target": {
@@ -161,13 +162,13 @@
     {
       "day": "2026-12-06",
       "session": "long",
-      "title": "Long run 6 km",
+      "title": "Long run 12 km",
       "description": "Steady and easy.",
       "hard": true,
       "steps": [
         {
           "kind": "run",
-          "distance_m": 5500.0,
+          "distance_m": 12000.0,
           "time_s": null,
           "lap_button": false,
           "target": {
@@ -185,7 +186,7 @@
   ],
   "garmin_payloads": [
     {
-      "workoutName": "RP | 2026-12-01 | Easy 3 km + strides",
+      "workoutName": "RP | 2026-12-01 | Easy 7 km + strides",
       "description": "Easy run finishing with 6 relaxed 20-second strides.",
       "sportType": {
         "sportTypeId": 1,
@@ -220,7 +221,7 @@
                 "displayOrder": 3,
                 "displayable": true
               },
-              "endConditionValue": 2600.0,
+              "endConditionValue": 5867.0,
               "targetValueOne": 2.439,
               "targetValueTwo": 2.6738
             },
@@ -295,7 +296,7 @@
       ]
     },
     {
-      "workoutName": "RP | 2026-12-03 | Easy 3 km",
+      "workoutName": "RP | 2026-12-03 | Easy 7 km",
       "description": "Conversational effort.",
       "sportType": {
         "sportTypeId": 1,
@@ -330,7 +331,7 @@
                 "displayOrder": 3,
                 "displayable": true
               },
-              "endConditionValue": 3400.0,
+              "endConditionValue": 6667.0,
               "targetValueOne": 2.439,
               "targetValueTwo": 2.6738
             }
@@ -339,7 +340,7 @@
       ]
     },
     {
-      "workoutName": "RP | 2026-12-05 | Easy 3 km",
+      "workoutName": "RP | 2026-12-05 | Easy 7 km",
       "description": "Conversational effort.",
       "sportType": {
         "sportTypeId": 1,
@@ -374,7 +375,7 @@
                 "displayOrder": 3,
                 "displayable": true
               },
-              "endConditionValue": 3400.0,
+              "endConditionValue": 6667.0,
               "targetValueOne": 2.439,
               "targetValueTwo": 2.6738
             }
@@ -383,7 +384,7 @@
       ]
     },
     {
-      "workoutName": "RP | 2026-12-06 | Long run 6 km",
+      "workoutName": "RP | 2026-12-06 | Long run 12 km",
       "description": "Steady and easy.",
       "sportType": {
         "sportTypeId": 1,
@@ -418,7 +419,7 @@
                 "displayOrder": 3,
                 "displayable": true
               },
-              "endConditionValue": 5500.0,
+              "endConditionValue": 12000.0,
               "targetValueOne": 2.439,
               "targetValueTwo": 2.6738
             }

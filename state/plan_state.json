@@ -9,8 +9,8 @@
         "week_index": 1,
         "phase": "foundation",
         "week_type": "hold",
-        "volume_km": 15.7,
-        "long_run_km": 5.5,
+        "volume_km": 32.0,
+        "long_run_km": 12.0,
         "quality_sessions": [
           "fartlek",
           "strides"
@@ -18,19 +18,20 @@
         "long_run_session": "long",
         "readiness_override": true,
         "reasons": [
-          "reference volume 15.7 km from recent Garmin volume",
+          "reference volume 32.0 km from baseline_weekly_km in config",
           "first week: hold at current volume",
+          "long run raised to 12.0 km (min_long_run_km in config)",
           "readiness low (resting HR 5+ bpm above baseline on 5 days): first quality session made easy"
         ]
       },
-      "planned_km": 16.2,
+      "planned_km": 32.5,
       "actual_km": null,
       "pushed": true,
       "garmin_workout_ids": [
-        "1779473441",
-        "1779473456",
-        "1779473479",
-        "1779473494"
+        "1780154806",
+        "1780154813",
+        "1780154821",
+        "1780154842"
       ]
     }
   ]
